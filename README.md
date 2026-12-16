@@ -197,9 +197,9 @@ options differ by package; check each package's guide. The Vue and Angular guide
 ### Does it handle a 200,000-seat stadium?
 
 Yes. SeatLayer's seat map opens a 200,000-seat stadium chart, ready in 1.95 s on
-desktop. Tested at 10,000 simulated concurrent buyers on one 12,000-seat event (18
-September 2026): engine-side hold latency p99 9 ms, zero server errors. Method,
-fixtures and run files: https://github.com/seatlayer/seatlayer-performance.
+desktop. In a full-scale benchmark on 15 December 2026, 100,000 buyers arrived for one
+36,000-seat event within 11 minutes, with zero server errors. Method, fixtures and
+run files: https://github.com/seatlayer/seatlayer-performance.
 
 ### How do I add seat selection to my website?
 
