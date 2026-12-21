@@ -23,7 +23,8 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start"
+    "start": "next start",
+    "test": "vitest run"
   },
   "dependencies": {
     "@seatlayer/react": "1.7.7",
@@ -36,6 +37,7 @@
     "@types/node": "22.10.5",
     "@types/react": "19.0.7",
     "@types/react-dom": "19.0.3",
-    "typescript": "5.6.3"
+    "typescript": "5.6.3",
+    "vitest": "3.2.7"
   }
 }

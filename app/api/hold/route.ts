@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { eventKey } from "@/lib/config";
+import { clientAddress, createRateLimiter, isHoldId, isOrderId, tooManyRequests } from "@/lib/guards";
 
 export const dynamic = "force-dynamic";
 
@@ -24,22 +25,57 @@ export const dynamic = "force-dynamic";
  * route handler, is never sent to the browser, and is never written to a log or
  * a response.
  *
+ * Before any of that it refuses what cannot be a real request without calling
+ * SeatLayer: more than HOLD_CALLS_PER_MINUTE calls from one address, a body
+ * over MAX_BODY_BYTES, or a hold id or order id of the wrong shape.
+ *
  * Node server SDK: https://docs.seatlayer.io/server-sdk/node/
  * Idempotency and conflicts: https://docs.seatlayer.io/server-api/idempotency-and-conflicts/
  * Book inventory: https://docs.seatlayer.io/server-api/booking/
  */
 interface HoldRequestBody {
-  holdId?: string;
+  holdId?: unknown;
   /** Your own order reference. Present only when payment has already succeeded. */
-  orderId?: string;
+  orderId?: unknown;
+}
+
+/**
+ * A buyer calls this route once to read the hold and once to book it. Thirty a
+ * minute leaves room for several buyers behind one shared address.
+ */
+const HOLD_CALLS_PER_MINUTE = 30;
+const MAX_BODY_BYTES = 2048;
+const limit = createRateLimiter({ limit: HOLD_CALLS_PER_MINUTE, windowMs: 60_000 });
+
+async function readBody(request: Request): Promise<HoldRequestBody | "too_large" | null> {
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return "too_large";
+  const text = await request.text().catch(() => "");
+  if (text.length > MAX_BODY_BYTES) return "too_large";
+  try {
+    const parsed: unknown = JSON.parse(text);
+    return parsed && typeof parsed === "object" ? (parsed as HoldRequestBody) : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function POST(request: Request) {
-  const body = (await request.json().catch(() => null)) as HoldRequestBody | null;
-  const holdId = body?.holdId;
+  const wait = limit(clientAddress(request));
+  if (wait) return tooManyRequests(wait);
 
-  if (!holdId) {
-    return NextResponse.json({ error: "holdId is required" }, { status: 400 });
+  const body = await readBody(request);
+  if (body === "too_large") {
+    return NextResponse.json({ error: "body_too_large" }, { status: 413 });
+  }
+  const holdId = body?.holdId;
+  const orderId = body?.orderId;
+
+  // Checked here so a malformed id never becomes an API call.
+  if (!isHoldId(holdId)) {
+    return NextResponse.json({ error: "invalid_hold_id" }, { status: 400 });
+  }
+  if (orderId !== undefined && !isOrderId(orderId)) {
+    return NextResponse.json({ error: "invalid_order_id" }, { status: 400 });
   }
 
   const secretKey = process.env.SEATLAYER_SECRET_KEY;
@@ -53,9 +89,8 @@ export async function POST(request: Request) {
     });
   }
 
-  const { SeatLayer, SeatLayerConflictError, SeatLayerNotFoundError } = await import(
-    "@seatlayer/server"
-  );
+  const { SeatLayer, SeatLayerConflictError, SeatLayerNotFoundError, SeatLayerValidationError } =
+    await import("@seatlayer/server");
   const seatlayer = new SeatLayer(secretKey);
 
   try {
@@ -74,7 +109,7 @@ export async function POST(request: Request) {
     // Step 2. Your own checkout session belongs here, priced from hold.items and
     // charged through your own payment gateway. Nothing below runs until it has
     // succeeded and your order has a stable id.
-    if (!body?.orderId) {
+    if (orderId === undefined) {
       return NextResponse.json({
         ok: true,
         holdId,
@@ -98,7 +133,7 @@ export async function POST(request: Request) {
     const booking = await seatlayer.inventory.book(eventKey, {
       holdId,
       labels,
-      bookingRef: body.orderId,
+      bookingRef: orderId,
     });
 
     return NextResponse.json({ ok: true, booked: booking.booked, bookingRef: booking.bookingRef });
@@ -110,6 +145,9 @@ export async function POST(request: Request) {
       // Do not retry a real conflict in a loop, and do not invent a new
       // reference. Void or refund as your own order state requires.
       return NextResponse.json({ error: "conflict" }, { status: 409 });
+    }
+    if (cause instanceof SeatLayerValidationError) {
+      return NextResponse.json({ error: "invalid_request" }, { status: 400 });
     }
     return NextResponse.json({ error: "hold_unavailable" }, { status: 502 });
   }
