@@ -54,6 +54,7 @@ const paths = {
   ),
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,
+  menu: <path d="M4 9h16M4 15h16" />,
 };
 
 export type IconName = keyof typeof paths;
@@ -67,19 +68,16 @@ export function Icon({ name, className }: { name: IconName; className?: string }
   );
 }
 
-/** The SeatLayer mark on its midnight tile. */
+/** The SeatLayer mark, for a dark ground. */
 export function Mark() {
   return (
-    <svg className="mark" viewBox="0 0 80 80" aria-hidden="true">
-      <rect width="80" height="80" rx="18" fill="#0C1220" />
-      <g transform="translate(8 12)">
-        <path d="M4 13 Q16 6 29 7 L28.5 17 Q17 16.5 7 22 Z" fill="#F4B740" />
-        <path d="M4 13 Q16 6 29 7 L28.5 17 Q17 16.5 7 22 Z" fill="#F4B740" transform="translate(64 0) scale(-1 1)" />
-        <path d="M8 28 Q18 22 28.6 23 L28.2 32 Q18 28.5 10 36 Z" fill="#FCF7EE" />
-        <path d="M8 28 Q18 22 28.6 23 L28.2 32 Q18 28.5 10 36 Z" fill="#FCF7EE" transform="translate(64 0) scale(-1 1)" />
-        <path d="M11 41 Q19 35 28.2 36 L27.8 45 Q19.5 42 13.5 49 Z" fill="#FCF7EE" />
-        <path d="M11 41 Q19 35 28.2 36 L27.8 45 Q19.5 42 13.5 49 Z" fill="#FCF7EE" transform="translate(64 0) scale(-1 1)" />
-      </g>
+    <svg className="mark" viewBox="0 0 64 56" aria-hidden="true">
+      <path d="M4 13 Q16 6 29 7 L28.5 17 Q17 16.5 7 22 Z" fill="#F4B740" />
+      <path d="M4 13 Q16 6 29 7 L28.5 17 Q17 16.5 7 22 Z" fill="#F4B740" transform="translate(64 0) scale(-1 1)" />
+      <path d="M8 28 Q18 22 28.6 23 L28.2 32 Q18 28.5 10 36 Z" fill="#F5F4F0" />
+      <path d="M8 28 Q18 22 28.6 23 L28.2 32 Q18 28.5 10 36 Z" fill="#F5F4F0" transform="translate(64 0) scale(-1 1)" />
+      <path d="M11 41 Q19 35 28.2 36 L27.8 45 Q19.5 42 13.5 49 Z" fill="#F5F4F0" />
+      <path d="M11 41 Q19 35 28.2 36 L27.8 45 Q19.5 42 13.5 49 Z" fill="#F5F4F0" transform="translate(64 0) scale(-1 1)" />
     </svg>
   );
 }

@@ -13,13 +13,12 @@ export default function Page() {
             <Icon name="chev" />
             <span aria-current="page">SDK</span>
           </nav>
-          <div className="ph-grid">
-            <h1>Build it into your app</h1>
-            <p className="lede">
-              The seat map inside your own React app. Buyers pick seats, SeatLayer holds them, and your own
-              checkout takes the payment. Pick a demo, try it, then copy the code.
-            </p>
-          </div>
+          <p className="ph-k">SDK demos</p>
+          <h1>Build it into your app</h1>
+          <p className="lede">
+            The seat map inside your own React app. Buyers pick seats, SeatLayer holds them, and your own checkout
+            takes the payment. Pick a demo, try it, then copy the code.
+          </p>
         </div>
       </section>
 

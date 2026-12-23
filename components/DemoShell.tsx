@@ -37,10 +37,9 @@ export function DemoShell(props: DemoShellProps) {
             <Icon name="chev" />
             <span aria-current="page">{demo.name}</span>
           </nav>
-          <div className="ph-grid">
-            <h1>{demo.name}</h1>
-            <p className="lede">{props.lede}</p>
-          </div>
+          <p className="ph-k">SDK demo</p>
+          <h1>{demo.name}</h1>
+          <p className="lede">{props.lede}</p>
         </div>
       </section>
 

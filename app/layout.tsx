@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { DemoHeader } from "@/components/DemoHeader";
-import { demosUrl, docsUrl, repoUrl, signUpUrl } from "@/lib/site";
+import { demosUrl, docsUrl, pricingUrl, repoUrl, signUpUrl } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ const embedScript = `if (new URLSearchParams(location.search).get("embed") === "
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The embed script sets an attribute on <html> before React hydrates.
-    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: embedScript }} />
       </head>
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>Every demo runs on a real SeatLayer event in test mode. No real money moves.</span>
             <nav aria-label="SeatLayer">
               <a href={demosUrl}>All demos</a>
+              <a href={pricingUrl}>Pricing</a>
               <a href={docsUrl}>Docs</a>
               <a href={repoUrl}>GitHub</a>
               <a href={signUpUrl}>Start free</a>
