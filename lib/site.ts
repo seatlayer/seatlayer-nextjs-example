@@ -19,4 +19,16 @@ export const demosUrl = "https://seatlayer.io/demo/";
 export const hostedDemosUrl = "https://seatlayer.io/demo/#hosted";
 export const chartsUrl = "https://app.seatlayer.io/demo/";
 export const docsUrl = "https://docs.seatlayer.io";
-export const signUpUrl = "https://app.seatlayer.io";
+export const pricingUrl = "https://seatlayer.io/pricing/";
+export const signInUrl = "https://app.seatlayer.io/login";
+export const signUpUrl = "https://app.seatlayer.io/signup?goal=sdk";
+
+/** The links of the website's own header, in its order. */
+export const siteLinks: [label: string, href: string][] = [
+  ["SDK", "https://seatlayer.io/developers/"],
+  ["Hosted ticketing", "https://seatlayer.io/sell-tickets-on-your-website/"],
+  ["Copilot & AI", "https://seatlayer.io/ai-seating-chart/"],
+  ["Templates", "https://seatlayer.io/templates/"],
+  ["Pricing", pricingUrl],
+  ["Docs", docsUrl],
+];
