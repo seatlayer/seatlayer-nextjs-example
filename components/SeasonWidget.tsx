@@ -9,8 +9,15 @@ import type {
 } from "@seatlayer/react";
 import { publicKey, seasonKey } from "@/lib/config";
 
-/** The amber the other demos on this site use, in place of the season's own colours. */
-const demoTheme = { accent: "#f4b740", accentInk: "#1a1200" };
+/**
+ * The amber the other demos on this site use, and a logo made for the picker's
+ * dark header, in place of the season's own.
+ */
+const demoTheme = {
+  accent: "#f4b740",
+  accentInk: "#1a1200",
+  logoUrl: "https://seatlayer.io/favicon.svg",
+};
 
 interface SeasonWidgetProps {
   onStatusChange: (event: SeasonStatusEvent) => void;
