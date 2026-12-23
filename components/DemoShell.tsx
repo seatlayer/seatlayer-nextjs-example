@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { CodePanel, type CodeTab } from "@/components/CodePanel";
+import { SwitcherRow } from "@/components/SwitcherRow";
 import { demoBySlug, nextDemo, sdkDemos } from "@/lib/demos";
 import { demosUrl, docsUrl, hostedDemosUrl, repoFile, signUpUrl } from "@/lib/site";
 
@@ -54,7 +55,7 @@ export function DemoShell(props: DemoShellProps) {
               See all <Icon name="arrow" />
             </Link>
           </div>
-          <div className="sw-scroll">
+          <SwitcherRow>
             <ul className="sw-row" style={{ "--n": sdkDemos.length } as React.CSSProperties}>
               {sdkDemos.map((entry) => (
                 <li key={entry.slug}>
@@ -74,7 +75,7 @@ export function DemoShell(props: DemoShellProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </SwitcherRow>
         </nav>
       </div>
 

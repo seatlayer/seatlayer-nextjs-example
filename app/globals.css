@@ -339,7 +339,7 @@ code { font: 500 0.9em var(--mono); background: var(--tint); border: 1px solid v
   .sw-head { align-items: center; margin-bottom: 10px; }
   .sw-swipe { display: inline; }
   .sw-count { order: 3; flex-basis: 100%; margin-top: -4px; }
-  .sw-scroll { margin: -6px calc(-1 * var(--gutter)) 0; padding: 6px var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .sw-scroll { margin: -6px calc(-1 * var(--gutter)) 0; padding: 6px 40px 6px var(--gutter); -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
   .sw-row { display: flex; gap: 8px; width: max-content; }
   .sw-tile { flex-direction: row; align-items: center; gap: 9px; height: auto; min-height: 48px; padding: 7px 16px 7px 8px; border-radius: 999px; white-space: nowrap; }
   .sw-tile:hover { transform: none; }
@@ -348,6 +348,7 @@ code { font: 500 0.9em var(--mono); background: var(--tint); border: 1px solid v
   .stack { padding-top: 16px; gap: 14px; }
   .strip-title { padding: 12px 18px; }
   .strip-notes { padding: 10px 18px; flex-direction: column; gap: 6px; }
+  .bar-result { flex-basis: 100%; }
   .seatmap, .demo-loading { height: 600px; }
   .seatmap--season { height: 680px; }
   .demo-frame { border-radius: 16px; }
