@@ -7,6 +7,10 @@ import { SeatLayer } from "@seatlayer/server";
 
 export async function POST(request: Request) {
   const { holdId, orderId } = await request.json();
+  // Refuse a malformed id before it becomes an API call.
+  if (typeof holdId !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(holdId)) {
+    return Response.json({ error: "invalid_hold_id" }, { status: 400 });
+  }
   const seatlayer = new SeatLayer(process.env.SEATLAYER_SECRET_KEY!);
 
   // Seats and prices come from SeatLayer, never from the browser.
