@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import { RouteIntro } from "@/components/RouteIntro";
 import { ControlRoom } from "@/components/ControlRoom";
+
+export const metadata: Metadata = { title: "Organizer board" };
 
 export default function Page() {
   return (

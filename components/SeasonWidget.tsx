@@ -9,6 +9,16 @@ import type {
 } from "@seatlayer/react";
 import { publicKey, seasonKey } from "@/lib/config";
 
+/**
+ * The amber the other demos on this site use, and a logo made for the picker's
+ * dark header, in place of the season's own.
+ */
+const demoTheme = {
+  accent: "#f4b740",
+  accentInk: "#1a1200",
+  logoUrl: "https://seatlayer.io/favicon.svg",
+};
+
 interface SeasonWidgetProps {
   onStatusChange: (event: SeasonStatusEvent) => void;
   onHandoff: (handoff: SeasonCheckoutHandoff) => void;
@@ -30,6 +40,8 @@ export const SeasonWidget = forwardRef<SeasonPickerHandle, SeasonWidgetProps>(fu
       season={seasonKey}
       publicKey={publicKey}
       maxSelection={4}
+      followOpening
+      theme={demoTheme}
       className="seatmap seatmap--season"
       onStatusChange={onStatusChange}
       onHold={onHandoff}

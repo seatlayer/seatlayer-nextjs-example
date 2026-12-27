@@ -1,5 +1,6 @@
 import template from "./index.html";
 import { eventKey, publicKey } from "@/lib/config";
+import { withBase } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -7,8 +8,9 @@ export const dynamic = "force-dynamic";
  * The same seat picker as a plain HTML page, with no React and no build step.
  *
  * app/html/index.html is the page exactly as you would copy it into your own
- * site. This route only swaps its two placeholders for the keys in the
- * environment when a request arrives.
+ * site. When a request arrives, this route only swaps its two placeholders for
+ * the keys in the environment, and puts SEATLAYER_BASE_PATH, if you set one, in
+ * front of the address of the hold route.
  *
  * Script tag install: https://docs.seatlayer.io/buyer-sdk/install/
  */
@@ -24,7 +26,8 @@ export function GET() {
   return html(
     template
       .replace(/<YOUR_EVENT_KEY>/g, eventKey)
-      .replace(/<YOUR_PUBLIC_KEY>/g, publicKey),
+      .replace(/<YOUR_PUBLIC_KEY>/g, publicKey)
+      .replace('"/api/hold"', JSON.stringify(withBase("/api/hold"))),
   );
 }
 
