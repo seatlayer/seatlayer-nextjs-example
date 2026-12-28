@@ -145,7 +145,7 @@ you a production build on any Node host.
 tickets, with live availability, seat holds, best available and, on every plan,
 a 3D view from each seat. 3D is offered for venues up to 60,000 seats; `SeatPicker` and `SeasonPicker`
 take `max3DSeats` to change the limit. A 200,000-seat stadium
-chart is ready in 1.95 s on desktop, and you pay only for sold seats: 100 a month are free,
+chart is ready in 0.53 s on desktop, and you pay only for sold seats: 100 a month are free,
 then 10 cents down to 5 cents a seat. The routes in this repository run each of
 them with your own keys, and the control room route shows `SeatManager`, the
 staff board.
@@ -196,7 +196,7 @@ options differ by package; check each package's guide. The Vue and Angular guide
 
 ### Does it handle a 200,000-seat stadium?
 
-Yes. SeatLayer's seat map opens a 200,000-seat stadium chart, ready in 1.95 s on desktop. For
+Yes. SeatLayer's seat map opens a 200,000-seat stadium chart, ready in 0.53 s on desktop. For
 stadium-size on-sales, SeatLayer Enterprise adds a virtual waiting room inside your own page.
 In a full-scale benchmark on 15 December 2026, 100,000 buyers arrived for one 36,000-seat event
 within 11 minutes, with zero server errors. Method, fixtures and run files:
