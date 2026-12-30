@@ -27,6 +27,7 @@ export const PickerWidget = forwardRef<SeatPickerHandle, PickerWidgetProps>(func
       publicKey={publicKey}
       currency={currency}
       maxSelection={8}
+      theme={{ accent: "#f4b740" }}
       className="seatmap"
       onHoldChange={(hold) => onHoldChange(hold)}
       onCheckout={(_hold, _seats, handoff) => onCheckout(handoff)}
