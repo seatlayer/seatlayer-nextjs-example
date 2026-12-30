@@ -8,7 +8,7 @@ payment and books them.
 [npm package](https://www.npmjs.com/package/@seatlayer/react) ·
 [React version](https://github.com/seatlayer/seatlayer-react-example)
 
-![Next.js seat booking page with a theatre seat map, ticket prices and a button that finds the best seats together](./docs/nextjs-seat-booking.jpg)
+![Next.js seat booking in 3D: two seats are held, with the time left, the total and a button to the checkout](./docs/nextjs-seat-booking.jpg)
 
 Built with the App Router, TypeScript and
 [`@seatlayer/react`](https://www.npmjs.com/package/@seatlayer/react). The code is
