@@ -16,7 +16,10 @@ export function SetupSteps() {
             <p>
               <code>npm install @seatlayer/react</code>
             </p>
-            <p>React 17 or later, with TypeScript types.</p>
+            <p>
+              React 17 or later, with TypeScript types. See{" "}
+              <a href="https://www.npmjs.com/package/@seatlayer/react">@seatlayer/react on npm</a>.
+            </p>
           </div>
         </li>
         <li className="s3">

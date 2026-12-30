@@ -257,7 +257,7 @@ code { font: 500 0.9em var(--mono); background: var(--tint); border: 1px solid v
 .choice-row h3 { margin-top: 12px; font-size: 19px; letter-spacing: -0.02em; line-height: 1.25; }
 .choice-row p { margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
 .choice-more { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
-.choice-more a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; color: var(--ink); }
+.choice-more a, .setup-steps a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; color: var(--ink); }
 
 /* next demo */
 .nextband { margin-top: 40px; border-top: 1px solid var(--line); }
