@@ -114,7 +114,7 @@ code { font: 500 0.9em var(--mono); background: var(--tint); border: 1px solid v
 .ico-ext { width: 13px; height: 13px; }
 
 /* ?embed=1 shows only the example. See app/layout.tsx. */
-[data-embed] .dh, [data-embed] .foot, [data-embed] .pagehead, [data-embed] .switcher, [data-embed] .nextband, [data-embed] .codepanel { display: none; }
+[data-embed] .dh, [data-embed] .foot, [data-embed] .pagehead, [data-embed] .switcher, [data-embed] .nextband, [data-embed] .codepanel, [data-embed] .setup-steps, [data-embed] .choice { display: none; }
 
 /* page head */
 .pagehead { background: var(--paper); }
@@ -244,6 +244,21 @@ code { font: 500 0.9em var(--mono); background: var(--tint); border: 1px solid v
 .swapnote p { margin-top: 4px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
 .cp-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 
+/* set up in React: the steps above the code, the two components below it */
+.setup-steps { margin-top: 20px; }
+.setup-steps h2, .choice h2 { font-size: 28px; letter-spacing: -0.025em; line-height: 1.15; }
+.setup-steps .steps3 { margin-top: 14px; }
+.s3 p + p { margin-top: 6px; }
+.s3 code { white-space: nowrap; }
+.choice { margin-top: 28px; }
+.choice-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+.choice-row li { padding: 20px 22px 12px; background: var(--card); border-radius: var(--r-l); }
+.choice-row code { background: var(--raised); }
+.choice-row h3 { margin-top: 12px; font-size: 19px; letter-spacing: -0.02em; line-height: 1.25; }
+.choice-row p { margin-top: 4px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.choice-more { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
+.choice-more a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; color: var(--ink); }
+
 /* next demo */
 .nextband { margin-top: 40px; border-top: 1px solid var(--line); }
 .nextband-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; padding-top: 28px; padding-bottom: 56px; }
@@ -321,7 +336,7 @@ code { font: 500 0.9em var(--mono); background: var(--tint); border: 1px solid v
   .layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
-  .strip-steps, .steps3 { grid-template-columns: 1fr; }
+  .strip-steps, .steps3, .choice-row { grid-template-columns: 1fr; }
   .strip-steps li, .s3 { border-right: 0; border-bottom: 1px solid var(--line); }
   .strip-steps li:last-child, .s3:last-child { border-bottom: 0; }
   .cart-bar { grid-template-columns: 1fr; }
@@ -352,6 +367,7 @@ code { font: 500 0.9em var(--mono); background: var(--tint); border: 1px solid v
   .seatmap, .demo-loading { height: 600px; }
   .seatmap--season { height: 680px; }
   .demo-frame { border-radius: 16px; }
+  .setup-steps h2, .choice h2 { font-size: 24px; }
   .cp-main { padding: 18px 16px; }
   .cp-top h2 { font-size: 20px; }
   .tabs { width: 100%; }

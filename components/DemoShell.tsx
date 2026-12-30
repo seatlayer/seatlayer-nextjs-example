@@ -7,6 +7,8 @@ import { demosUrl, docsUrl, hostedDemosUrl, repoFile, signUpUrl } from "@/lib/si
 
 interface DemoShellProps {
   slug: string;
+  /** The page's own headline. The demo's name when it is not set. */
+  heading?: string;
   lede: string;
   steps: [string, string][];
   code: CodeTab[];
@@ -16,6 +18,9 @@ interface DemoShellProps {
   sideText: string;
   swapNote: React.ReactNode;
   docsHref: string;
+  /** Shown right above and right below the code. */
+  beforeCode?: React.ReactNode;
+  afterCode?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -39,7 +44,7 @@ export function DemoShell(props: DemoShellProps) {
             <span aria-current="page">{demo.name}</span>
           </nav>
           <p className="ph-k">SDK demo</p>
-          <h1>{demo.name}</h1>
+          <h1>{props.heading ?? demo.name}</h1>
           <p className="lede">{props.lede}</p>
         </div>
       </section>
@@ -112,6 +117,8 @@ export function DemoShell(props: DemoShellProps) {
 
         {props.children}
 
+        {props.beforeCode}
+
         <CodePanel tabs={props.code}>
           <h3>{props.sideHeading}</h3>
           <p>{props.sideText}</p>
@@ -128,6 +135,8 @@ export function DemoShell(props: DemoShellProps) {
             Start free <Icon name="arrow" />
           </a>
         </CodePanel>
+
+        {props.afterCode}
       </div>
 
       <nav className="nextband" aria-label="More demos">
