@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import { DemoShell } from "@/components/DemoShell";
+import { ComponentChoice, SetupSteps } from "@/components/ReactSetup";
 import { SeatPickerFlow } from "@/components/SeatPickerFlow";
 import { seatPicker, serverHold } from "@/lib/snippets";
 
-export const metadata: Metadata = { title: "Seat picker" };
+export const metadata: Metadata = {
+  title: { absolute: "React Seat Picker and Seat Map: Live Demo and Code" },
+  description:
+    "Try a live React seat picker, then copy the code. It runs in React and Next.js, with a seat map, prices, seat holds and a handoff to your own checkout.",
+};
 
 export default function Page() {
   return (
     <DemoShell
       slug="seat-picker"
-      lede="The SeatPicker component inside a React app. Buyers pick seats, SeatLayer holds them, and your own checkout takes the payment."
+      heading="React seat picker and seat map"
+      lede="Try it live, then copy the code into your React or Next.js app. Buyers pick seats, SeatLayer holds them, and your own checkout takes the payment."
       steps={[
         ["Pick seats on the map", "Any open seat"],
         ["Press the checkout button", "SeatLayer holds the seats"],
@@ -31,7 +37,9 @@ export default function Page() {
           </p>
         </>
       }
-      docsHref="https://docs.seatlayer.io/buyer-sdk/seat-picker/"
+      docsHref="https://docs.seatlayer.io/buyer-sdk/react/"
+      beforeCode={<SetupSteps />}
+      afterCode={<ComponentChoice />}
     >
       <SeatPickerFlow />
     </DemoShell>
